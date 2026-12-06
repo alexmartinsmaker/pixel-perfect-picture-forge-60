@@ -1,0 +1,43 @@
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+
+import { Index } from "@/routes/index";
+
+const FORM_URL = "https://forms.gle/m1XK9DDPANNG5Vkr5";
+
+describe("Landing page oficinas", () => {
+  it("shows the four January 2027 workshops with date, theme and host", () => {
+    render(<Index />);
+
+    for (const text of [
+      "18/01/2027",
+      "19/01/2027",
+      "20/01/2027",
+      "21/01/2027",
+      "Robótica com simuladores",
+      "Leitura",
+      "Alex Martins dos Santos",
+      "Lucy Araújo",
+    ]) {
+      expect(screen.getAllByText(text).length).toBeGreaterThan(0);
+    }
+  });
+
+  it("no longer shows the 10 de dezembro date", () => {
+    const { baseElement } = render(<Index />);
+
+    expect(baseElement.textContent).not.toMatch(/10 de dezembro|10 dez|dezembro de 2026/);
+  });
+
+  it("opens every sign-up link in a new tab to the external form", () => {
+    render(<Index />);
+
+    const links = screen.getAllByRole("link", { name: /inscreva-se/i });
+    expect(links.length).toBeGreaterThanOrEqual(4);
+
+    for (const link of links) {
+      expect(link).toHaveAttribute("href", FORM_URL);
+      expect(link).toHaveAttribute("target", "_blank");
+    }
+  });
+});

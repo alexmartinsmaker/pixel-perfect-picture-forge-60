@@ -7,7 +7,7 @@ import ruteRobotica from "@/assets/rute-robotica.png.asset.json";
 const FORM_URL = "https://forms.gle/m1XK9DDPANNG5Vkr5";
 const TITLE = "Quer começar um hobby, mas não sabe por onde começar? | Rota do Fazer";
 const DESC =
-  "Bate-papo online e gratuito no Google Meet, quinta, 10 de dezembro de 2026, às 19h. Para adultos com mais de 30 anos que querem começar um hobby.";
+  "Quatro oficinas online e gratuitas em janeiro de 2027, pelo Google Meet. Para adultos com mais de 30 anos que querem começar um hobby.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -41,9 +41,56 @@ function Compass({ className = "" }: { className?: string }) {
   return <img src={bussola.url} alt="" aria-hidden className={className} />;
 }
 
-const hobbies = ["Robótica", "Macramê", "Cozinhar", "Ler", "Ouvir música", "Ver um filme", "Cuidar de um jardim"];
+const hobbies = ["Robótica", "Leitura", "Macramê", "Cozinhar", "Ouvir música", "Ver um filme", "Cuidar de um jardim"];
 
-function Index() {
+type Workshop = {
+  when: string;
+  weekday: string;
+  theme: string;
+  host: string;
+  about: string;
+};
+
+const workshops: Workshop[] = [
+  {
+    when: "18/01/2027",
+    weekday: "segunda-feira",
+    theme: "Robótica com simuladores",
+    host: "Alex Martins dos Santos",
+    about: "Montar e testar um circuito direto na tela, com Tinkercad e MakeCode, sem comprar nada.",
+  },
+  {
+    when: "19/01/2027",
+    weekday: "terça-feira",
+    theme: "Leitura",
+    host: "Lucy Araújo",
+    about: "Como escolher um livro, criar o hábito e começar sem medo de não chegar ao fim.",
+  },
+  {
+    when: "20/01/2027",
+    weekday: "quarta-feira",
+    theme: "Macramê",
+    host: "Lucy Araújo",
+    about: "Os primeiros nós com barbante e o que já dá para fazer com eles.",
+  },
+  {
+    when: "21/01/2027",
+    weekday: "quinta-feira",
+    theme: "Culinária",
+    host: "Alex Martins dos Santos",
+    about: "Uma receita simples para experimentar cozinhar algo novo no seu ritmo.",
+  },
+];
+
+const hosts = [
+  [
+    "Alex Martins dos Santos",
+    "Conduz a oficina de robótica com simuladores e a de culinária, pela Rota do Fazer, uma plataforma de cursos para explorar hobbies.",
+  ],
+  ["Lucy Araújo", "Conduz as oficinas de leitura e macramê."],
+];
+
+export function Index() {
   return (
     <div className="min-h-screen overflow-x-hidden bg-background font-sans text-foreground">
       <header className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">
@@ -62,7 +109,7 @@ function Index() {
       <section className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-6 md:grid-cols-[1.1fr_1fr] md:pt-12">
         <div className="min-w-0">
           <span className="inline-block rounded-full bg-accent px-4 py-1.5 font-display text-sm font-bold text-accent-foreground">
-            Live gratuita · aberta a todos
+            Oficinas gratuitas · abertas a todos
           </span>
           <h1 className="mt-5 font-display text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
             Quer começar um <span className="text-primary">hobby</span>, mas não sabe por onde começar?
@@ -72,9 +119,9 @@ function Index() {
           </p>
           <dl className="mt-7 grid max-w-lg grid-cols-2 gap-3 sm:grid-cols-3">
             {[
-              ["Quando", "Qui, 10 dez 2026"],
-              ["Horário", "19h · 1 hora"],
+              ["Oficinas", "4 opções em janeiro"],
               ["Onde", "Google Meet"],
+              ["Custo", "Gratuito"],
             ].map(([k, v]) => (
               <div key={k} className="rounded-2xl border-2 border-border bg-card p-3">
                 <dt className="text-xs font-bold uppercase tracking-wider text-secondary">{k}</dt>
@@ -84,6 +131,12 @@ function Index() {
           </dl>
           <div className="mt-8 flex flex-col items-start gap-3">
             <Cta />
+            <a
+              href="#oficinas"
+              className="font-display text-sm font-bold text-primary underline-offset-4 hover:underline"
+            >
+              Ver as quatro oficinas
+            </a>
             <p className="text-sm text-muted-foreground">Gratuito · Não precisa ter experiência com robótica</p>
           </div>
         </div>
@@ -100,19 +153,59 @@ function Index() {
         </div>
       </section>
 
+      {/* Oficinas */}
+      <section id="oficinas" className="bg-ink py-16 text-ink-foreground">
+        <div className="mx-auto max-w-6xl px-5">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 className="font-display text-3xl font-black sm:text-4xl">Escolha a sua oficina</h2>
+              <p className="mt-4 max-w-2xl opacity-80">
+                Quatro encontros online e gratuitos em janeiro de 2027. Você pode se inscrever em quantas quiser.
+              </p>
+            </div>
+            <span className="rounded-full bg-primary px-4 py-1.5 font-display text-sm font-bold text-primary-foreground">
+              Inscrições abertas
+            </span>
+          </div>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+            {workshops.map((w) => (
+              <li key={w.when} className="flex flex-col rounded-3xl border-2 border-ink-foreground/25 p-6">
+                <div className="flex items-center gap-3">
+                  <Compass className="h-6 w-6 shrink-0 opacity-70" />
+                  <p className="font-display text-sm font-bold uppercase tracking-wider opacity-70">{w.weekday}</p>
+                </div>
+                <p className="mt-1 font-display text-3xl font-black">{w.when}</p>
+                <h3 className="mt-3 font-display text-xl font-extrabold">{w.theme}</h3>
+                <p className="mt-1 font-display text-sm font-bold text-primary">com {w.host}</p>
+                <p className="mt-3 opacity-80">{w.about}</p>
+                <a
+                  href={FORM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-ink-foreground px-5 py-2.5 font-display text-sm font-extrabold text-ink transition-transform hover:-translate-y-0.5 focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                  aria-label={`Inscreva-se em ${w.theme} (abre o formulário em uma nova aba)`}
+                >
+                  Inscreva-se <span aria-hidden>→</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* O que será abordado */}
-      <section className="bg-ink py-16 text-ink-foreground">
+      <section className="py-16">
         <div className="mx-auto max-w-6xl px-5">
           <h2 className="font-display text-3xl font-black sm:text-4xl">O que vamos conversar</h2>
-          <p className="mt-4 max-w-2xl opacity-80">
+          <p className="mt-4 max-w-2xl text-muted-foreground">
             Como descobrir algo que desperte sua curiosidade, reservar um tempo para algo prazeroso e dar o primeiro
-            passo sem complicação. A robótica será o exemplo principal, mas também falaremos de outros caminhos:
+            passo sem complicação. A robótica é o exemplo principal, mas também falamos de outros caminhos:
           </p>
           <ul className="mt-8 flex flex-wrap gap-3">
             {hobbies.map((h, i) => (
               <li
                 key={h}
-                className={`rounded-full px-5 py-2 font-display font-bold ${i === 0 ? "bg-primary text-primary-foreground" : "border-2 border-ink-foreground/30"}`}
+                className={`rounded-full px-5 py-2 font-display font-bold ${i === 0 ? "bg-primary text-primary-foreground" : "border-2 border-border bg-card"}`}
               >
                 {h}
               </li>
@@ -154,12 +247,12 @@ function Index() {
               Demonstração prática (opcional)
             </h2>
             <p className="mt-4 text-lg">
-              Vamos mostrar a robótica na prática usando <strong>Tinkercad</strong> e <strong>MakeCode</strong>.
+              Na oficina de robótica, mostramos a prática usando <strong>Tinkercad</strong> e <strong>MakeCode</strong>.
             </p>
             <ul className="mt-5 space-y-3">
               {[
                 "Você pode só assistir ou acompanhar no seu ritmo.",
-                "Não é preciso preparar nada antes da live.",
+                "Não é preciso preparar nada antes do encontro.",
                 "O MakeCode não exige cadastro.",
               ].map((t) => (
                 <li key={t} className="flex gap-3">
@@ -176,17 +269,21 @@ function Index() {
       <section className="mx-auto grid max-w-6xl gap-6 px-5 py-16 md:grid-cols-2">
         <div className="rounded-3xl border-2 border-border bg-card p-7">
           <p className="text-sm font-bold uppercase tracking-wider text-secondary">Quem conduz</p>
-          <h2 className="mt-2 font-display text-2xl font-black">Alex Martins dos Santos</h2>
-          <p className="mt-3 text-muted-foreground">
-            Conduz o bate-papo pela Rota do Fazer, uma plataforma de cursos para explorar hobbies.
-          </p>
+          <ul className="mt-3 space-y-5">
+            {hosts.map(([name, role]) => (
+              <li key={name}>
+                <h2 className="font-display text-2xl font-black">{name}</h2>
+                <p className="mt-2 text-muted-foreground">{role}</p>
+              </li>
+            ))}
+          </ul>
         </div>
         <div className="rounded-3xl border-2 border-border bg-card p-7">
           <p className="text-sm font-bold uppercase tracking-wider text-secondary">Como participar</p>
           <h2 className="mt-2 font-display text-2xl font-black">Online, pelo Google Meet</h2>
           <p className="mt-3 text-muted-foreground">
             Após a inscrição, você recebe por e-mail a confirmação e lembretes. O link do Meet e as instruções de acesso
-            serão enviados antes do evento.
+            são enviados antes de cada encontro.
           </p>
         </div>
       </section>
@@ -195,8 +292,8 @@ function Index() {
       <section className="relative overflow-hidden bg-primary py-16 text-primary-foreground">
         <Compass className="spin-slow absolute -left-20 -bottom-20 w-72 opacity-15" />
         <div className="relative mx-auto max-w-3xl px-5 text-center">
-          <h2 className="font-display text-3xl font-black sm:text-4xl">Garanta sua vaga na live</h2>
-          <p className="mt-3 text-lg">Quinta-feira, 10 de dezembro de 2026, às 19h · Gratuito</p>
+          <h2 className="font-display text-3xl font-black sm:text-4xl">Garanta sua vaga em uma oficina</h2>
+          <p className="mt-3 text-lg">Quatro opções em janeiro de 2027 · Escolha a sua e inscreva-se</p>
           <a
             href={FORM_URL}
             target="_blank"
@@ -207,8 +304,8 @@ function Index() {
             Inscreva-se <span aria-hidden>→</span>
           </a>
           <p className="mx-auto mt-6 max-w-xl text-sm opacity-90">
-            Os dados informados serão utilizados apenas para a inscrição na live. Enviaremos e-mails de confirmação e
-            lembretes sobre o evento.
+            Os dados informados serão utilizados apenas para a inscrição nas oficinas. Enviaremos e-mails de confirmação
+            e lembretes sobre cada encontro.
           </p>
         </div>
       </section>
