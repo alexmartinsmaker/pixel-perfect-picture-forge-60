@@ -72,6 +72,17 @@ describe("Landing page oficinas", () => {
     expect(screen.queryByRole("heading", { name: /na oficina de robótica/i })).toBeNull();
   });
 
+  it("shows the 19h start time on every workshop card", () => {
+    render(<Index />);
+
+    for (const theme of ["Robótica com simuladores", "Leitura", "Etiqueta", "Ouvir Música"]) {
+      const card = screen.getByRole("heading", { name: theme }).closest("li");
+      expect(card?.textContent).toContain("às 19h");
+    }
+
+    expect(screen.getAllByText(/sempre às 19h/).length).toBeGreaterThan(0);
+  });
+
   it("opens every sign-up link in a new tab to the external form", () => {
     render(<Index />);
 

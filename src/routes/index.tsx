@@ -5,6 +5,7 @@ import rutePensando from "@/assets/rute-pensando.png.asset.json";
 import ruteRobotica from "@/assets/rute-robotica.png.asset.json";
 
 const FORM_URL = "https://forms.gle/m1XK9DDPANNG5Vkr5";
+const WORKSHOP_TIME = "19h";
 const TITLE = "Oficinas gratuitas de hobbies | Rota do Fazer";
 const DESC =
   "Oficinas online e gratuitas de robótica, música, leitura e etiqueta em janeiro de 2027, pelo Google Meet. Escolha seus temas e participe.";
@@ -150,7 +151,9 @@ export function Index() {
             >
               Ver as quatro oficinas
             </a>
-            <p className="text-sm text-muted-foreground">Gratuito · Participe de quantas oficinas quiser</p>
+            <p className="text-sm text-muted-foreground">
+              Sempre às {WORKSHOP_TIME} · Gratuito · Participe de quantas oficinas quiser
+            </p>
           </div>
         </div>
         <div className="relative mx-auto w-full max-w-md">
@@ -198,7 +201,8 @@ export function Index() {
             <div>
               <h2 className="font-display text-3xl font-black sm:text-4xl">Escolha a sua oficina</h2>
               <p className="mt-4 max-w-2xl opacity-80">
-                Quatro encontros online e gratuitos em janeiro de 2027. Você pode se inscrever em quantas quiser.
+                Quatro encontros online e gratuitos em janeiro de 2027, sempre às {WORKSHOP_TIME}. Você pode se
+                inscrever em quantas quiser.
               </p>
             </div>
             <span className="rounded-full bg-primary px-4 py-1.5 font-display text-sm font-bold text-primary-foreground">
@@ -212,7 +216,10 @@ export function Index() {
                   <Compass className="h-6 w-6 shrink-0 opacity-70" />
                   <p className="font-display text-sm font-bold uppercase tracking-wider opacity-70">{w.weekday}</p>
                 </div>
-                <p className="mt-1 font-display text-3xl font-black">{w.when}</p>
+                <p className="mt-1 font-display text-3xl font-black">
+                  {w.when}
+                  <span className="ml-2 text-xl font-extrabold opacity-80">às {WORKSHOP_TIME}</span>
+                </p>
                 <h3 className="mt-3 font-display text-xl font-extrabold">{w.theme}</h3>
                 <p className="mt-1 font-display text-sm font-bold text-primary">com {w.host}</p>
                 <p className="mt-3 opacity-80">{w.about}</p>
@@ -308,7 +315,7 @@ export function Index() {
           <h2 className="mt-2 font-display text-2xl font-black">Online, pelo Google Meet</h2>
           <p className="mt-3 text-muted-foreground">
             Após a inscrição, você recebe por e-mail a confirmação e lembretes. O link do Meet e as instruções de acesso
-            são enviados antes de cada encontro.
+            são enviados antes de cada encontro. Todos os encontros começam às {WORKSHOP_TIME}.
           </p>
         </div>
       </section>
@@ -318,7 +325,9 @@ export function Index() {
         <Compass className="spin-slow absolute -left-20 -bottom-20 w-72 opacity-15" />
         <div className="relative mx-auto max-w-3xl px-5 text-center">
           <h2 className="font-display text-3xl font-black sm:text-4xl">Garanta sua vaga em uma oficina</h2>
-          <p className="mt-3 text-lg">Quatro opções em janeiro de 2027 · Escolha a sua e inscreva-se</p>
+          <p className="mt-3 text-lg">
+            Quatro opções em janeiro de 2027, sempre às {WORKSHOP_TIME} · Escolha a sua e inscreva-se
+          </p>
           <a
             href={FORM_URL}
             target="_blank"
