@@ -27,6 +27,30 @@ describe("Landing page oficinas", () => {
     }
   });
 
+  it("offers the four requested topics as links to their workshops", () => {
+    render(<Index />);
+
+    const links = screen.getAllByRole("link", { name: /^Ver oficina de/ });
+    expect(links.map((link) => link.textContent?.replace("→", "").trim())).toEqual([
+      "Robótica",
+      "Música",
+      "Leitura",
+      "Etiqueta",
+    ]);
+    expect(links.map((link) => link.getAttribute("href"))).toEqual([
+      "#oficina-robotica",
+      "#oficina-musica",
+      "#oficina-leitura",
+      "#oficina-etiqueta",
+    ]);
+  });
+
+  it("no longer shows unrelated hobby options", () => {
+    const { baseElement } = render(<Index />);
+
+    expect(baseElement.textContent).not.toMatch(/Macramê|Cozinhar|Ver um filme|Cuidar de um jardim/);
+  });
+
   it("no longer shows the 10 de dezembro date", () => {
     const { baseElement } = render(<Index />);
 

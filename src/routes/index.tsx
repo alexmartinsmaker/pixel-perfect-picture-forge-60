@@ -5,9 +5,9 @@ import rutePensando from "@/assets/rute-pensando.png.asset.json";
 import ruteRobotica from "@/assets/rute-robotica.png.asset.json";
 
 const FORM_URL = "https://forms.gle/m1XK9DDPANNG5Vkr5";
-const TITLE = "Quer começar um hobby, mas não sabe por onde começar? | Rota do Fazer";
+const TITLE = "Oficinas gratuitas de hobbies | Rota do Fazer";
 const DESC =
-  "Quatro oficinas online e gratuitas em janeiro de 2027, pelo Google Meet. Para adultos com mais de 30 anos que querem começar um hobby.";
+  "Oficinas online e gratuitas de robótica, música, leitura e etiqueta em janeiro de 2027, pelo Google Meet. Escolha seus temas e participe.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -41,9 +41,15 @@ function Compass({ className = "" }: { className?: string }) {
   return <img src={bussola.url} alt="" aria-hidden className={className} />;
 }
 
-const hobbies = ["Robótica", "Leitura", "Macramê", "Cozinhar", "Ouvir música", "Ver um filme", "Cuidar de um jardim"];
+const topics = [
+  { name: "Robótica", workshopId: "robotica" },
+  { name: "Música", workshopId: "musica" },
+  { name: "Leitura", workshopId: "leitura" },
+  { name: "Etiqueta", workshopId: "etiqueta" },
+];
 
 type Workshop = {
+  id: string;
   when: string;
   weekday: string;
   theme: string;
@@ -53,6 +59,7 @@ type Workshop = {
 
 const workshops: Workshop[] = [
   {
+    id: "robotica",
     when: "18/01/2027",
     weekday: "segunda-feira",
     theme: "Robótica com simuladores",
@@ -60,6 +67,7 @@ const workshops: Workshop[] = [
     about: "Montar e testar um circuito direto na tela, com Tinkercad e MakeCode, sem comprar nada.",
   },
   {
+    id: "leitura",
     when: "19/01/2027",
     weekday: "terça-feira",
     theme: "Leitura",
@@ -67,6 +75,7 @@ const workshops: Workshop[] = [
     about: "Como escolher um livro, criar o hábito e começar sem medo de não chegar ao fim.",
   },
   {
+    id: "etiqueta",
     when: "20/01/2027",
     weekday: "quarta-feira",
     theme: "Etiqueta",
@@ -74,6 +83,7 @@ const workshops: Workshop[] = [
     about: "Como se sair bem em situações do dia a dia, do jantar de trabalho ao aniversário, sem regras complicadas.",
   },
   {
+    id: "musica",
     when: "21/01/2027",
     weekday: "quinta-feira",
     theme: "Ouvir Música",
@@ -114,10 +124,11 @@ export function Index() {
             Oficinas gratuitas · abertas a todos
           </span>
           <h1 className="mt-5 font-display text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-            Quer começar um <span className="text-primary">hobby</span>, mas não sabe por onde começar?
+            Escolha um tema e comece um <span className="text-primary">hobby</span> novo
           </h1>
           <p className="mt-5 max-w-xl text-lg text-muted-foreground">
-            Um bate-papo acolhedor e prático sobre como encontrar um hobby e dar os primeiros passos.
+            Robótica, música, leitura e etiqueta em encontros online, gratuitos e abertos a quem quer aprender algo
+            novo sem complicação.
           </p>
           <dl className="mt-7 grid max-w-lg grid-cols-2 gap-3 sm:grid-cols-3">
             {[
@@ -139,7 +150,7 @@ export function Index() {
             >
               Ver as quatro oficinas
             </a>
-            <p className="text-sm text-muted-foreground">Gratuito · Não precisa ter experiência com robótica</p>
+            <p className="text-sm text-muted-foreground">Gratuito · Participe de quantas oficinas quiser</p>
           </div>
         </div>
         <div className="relative mx-auto w-full max-w-md">
@@ -152,6 +163,31 @@ export function Index() {
           <p className="absolute -bottom-5 left-4 rotate-[-3deg] rounded-xl bg-secondary px-4 py-2 font-display font-extrabold text-secondary-foreground">
             Criar, errar, rir e repetir
           </p>
+        </div>
+      </section>
+
+      {/* Temas das oficinas */}
+      <section className="border-b-2 border-border py-14">
+        <div className="mx-auto max-w-6xl px-5">
+          <p className="font-display text-sm font-bold uppercase tracking-wider text-secondary">Quatro temas para explorar</p>
+          <h2 className="mt-2 font-display text-3xl font-black sm:text-4xl">O que vamos conversar</h2>
+          <p className="mt-4 max-w-2xl text-muted-foreground">
+            Cada encontro é dedicado a um tema. Escolha uma opção para ver a data, quem conduz e o que você vai
+            aprender.
+          </p>
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {topics.map((topic) => (
+              <li key={topic.name}>
+                <a
+                  href={`#oficina-${topic.workshopId}`}
+                  aria-label={`Ver oficina de ${topic.name}`}
+                  className="flex items-center justify-between rounded-2xl border-2 border-border bg-card px-5 py-4 font-display font-bold transition-colors hover:border-primary hover:bg-accent focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                >
+                  {topic.name} <span aria-hidden className="text-primary">→</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -171,7 +207,7 @@ export function Index() {
           </div>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2">
             {workshops.map((w) => (
-              <li key={w.when} className="flex flex-col rounded-3xl border-2 border-ink-foreground/25 p-6">
+              <li id={`oficina-${w.id}`} key={w.when} className="flex scroll-mt-6 flex-col rounded-3xl border-2 border-ink-foreground/25 p-6">
                 <div className="flex items-center gap-3">
                   <Compass className="h-6 w-6 shrink-0 opacity-70" />
                   <p className="font-display text-sm font-bold uppercase tracking-wider opacity-70">{w.weekday}</p>
@@ -195,27 +231,6 @@ export function Index() {
         </div>
       </section>
 
-      {/* O que será abordado */}
-      <section className="py-16">
-        <div className="mx-auto max-w-6xl px-5">
-          <h2 className="font-display text-3xl font-black sm:text-4xl">O que vamos conversar</h2>
-          <p className="mt-4 max-w-2xl text-muted-foreground">
-            Como descobrir algo que desperte sua curiosidade, reservar um tempo para algo prazeroso e dar o primeiro
-            passo sem complicação. A robótica é o exemplo principal, mas também falamos de outros caminhos:
-          </p>
-          <ul className="mt-8 flex flex-wrap gap-3">
-            {hobbies.map((h, i) => (
-              <li
-                key={h}
-                className={`rounded-full px-5 py-2 font-display font-bold ${i === 0 ? "bg-primary text-primary-foreground" : "border-2 border-border bg-card"}`}
-              >
-                {h}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
       {/* Para quem é */}
       <section className="mx-auto grid max-w-6xl gap-6 px-5 py-16 md:grid-cols-3">
         <div className="md:col-span-1">
@@ -225,7 +240,7 @@ export function Index() {
           {[
             ["Adultos com mais de 30 anos", "Que querem aprender algo novo para se divertir."],
             ["Quem ainda não sabe por onde começar", "Vamos explorar juntos os primeiros passos."],
-            ["Sem experiência", "Não é preciso saber nada de robótica."],
+            ["Sem experiência", "Você não precisa conhecer o tema para participar."],
             ["Aberto a todos", "Não é necessário assinar ou já fazer parte da Rota do Fazer."],
           ].map(([t, d]) => (
             <div key={t} className="rounded-2xl border-2 border-border bg-card p-5">
@@ -246,7 +261,7 @@ export function Index() {
           />
           <div className="min-w-0">
             <h2 className="font-display text-3xl font-black text-accent-foreground sm:text-4xl">
-              Demonstração prática (opcional)
+              Na oficina de robótica
             </h2>
             <p className="mt-4 text-lg">
               Na oficina de robótica, mostramos a prática usando <strong>Tinkercad</strong> e <strong>MakeCode</strong>.
