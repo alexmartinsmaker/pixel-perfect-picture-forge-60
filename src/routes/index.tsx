@@ -69,25 +69,27 @@ const workshops: Workshop[] = [
   {
     when: "20/01/2027",
     weekday: "quarta-feira",
-    theme: "Macramê",
-    host: "Lucy Araújo",
-    about: "Os primeiros nós com barbante e o que já dá para fazer com eles.",
+    theme: "Etiqueta",
+    host: "Vanessa Santiago",
+    about: "Como se sair bem em situações do dia a dia, do jantar de trabalho ao aniversário, sem regras complicadas.",
   },
   {
     when: "21/01/2027",
     weekday: "quinta-feira",
-    theme: "Culinária",
-    host: "Alex Martins dos Santos",
-    about: "Uma receita simples para experimentar cozinhar algo novo no seu ritmo.",
+    theme: "Ouvir Música",
+    host: "Santiago Dias",
+    about: "Descobrir gêneros novos, montar playlist e aproveitar mais o que já se ouve.",
   },
 ];
 
 const hosts = [
   [
     "Alex Martins dos Santos",
-    "Conduz a oficina de robótica com simuladores e a de culinária, pela Rota do Fazer, uma plataforma de cursos para explorar hobbies.",
+    "Conduz a oficina de robótica com simuladores, pela Rota do Fazer, uma plataforma de cursos para explorar hobbies.",
   ],
-  ["Lucy Araújo", "Conduz as oficinas de leitura e macramê."],
+  ["Lucy Araújo", "Conduz a oficina de leitura."],
+  ["Vanessa Santiago", "Conduz a oficina de etiqueta."],
+  ["Santiago Dias", "Conduz a oficina de ouvir música."],
 ];
 
 export function Index() {

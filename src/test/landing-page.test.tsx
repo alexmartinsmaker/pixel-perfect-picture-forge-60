@@ -16,8 +16,12 @@ describe("Landing page oficinas", () => {
       "21/01/2027",
       "Robótica com simuladores",
       "Leitura",
+      "Etiqueta",
+      "Ouvir Música",
       "Alex Martins dos Santos",
       "Lucy Araújo",
+      "Vanessa Santiago",
+      "Santiago Dias",
     ]) {
       expect(screen.getAllByText(text).length).toBeGreaterThan(0);
     }
