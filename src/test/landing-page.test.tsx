@@ -57,6 +57,21 @@ describe("Landing page oficinas", () => {
     expect(baseElement.textContent).not.toMatch(/10 de dezembro|10 dez|dezembro de 2026/);
   });
 
+  it("presents a meeting across the four workshops, not only robotics", () => {
+    render(<Index />);
+
+    for (const phrase of [
+      /montar e testar um robô na tela/,
+      /descobrir músicas novas/,
+      /escolher um livro que dê vontade de ler/,
+      /se sair bem em uma situação do dia a dia/,
+    ]) {
+      expect(screen.getAllByText(phrase).length).toBeGreaterThan(0);
+    }
+
+    expect(screen.queryByRole("heading", { name: /na oficina de robótica/i })).toBeNull();
+  });
+
   it("opens every sign-up link in a new tab to the external form", () => {
     render(<Index />);
 

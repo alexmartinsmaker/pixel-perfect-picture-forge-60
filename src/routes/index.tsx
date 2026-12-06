@@ -251,26 +251,34 @@ export function Index() {
         </div>
       </section>
 
-      {/* Demonstração */}
+      {/* Como é um encontro */}
       <section className="bg-accent py-16">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 md:grid-cols-2">
-          <img
-            src={ruteRobotica.url}
-            alt="Dona Rute experimentando robótica"
-            className="mx-auto w-full max-w-md rounded-[2rem] border-4 border-ink shadow-card"
-          />
+          <div className="relative mx-auto w-full max-w-md">
+            <img
+              src={ruteRobotica.url}
+              alt="Dona Rute experimentando robótica"
+              className="w-full rounded-[2rem] border-4 border-ink shadow-card"
+            />
+            <p className="absolute -bottom-5 left-4 rotate-[-3deg] rounded-xl bg-secondary px-4 py-2 font-display font-extrabold text-secondary-foreground">
+              Exemplo: a oficina de robótica
+            </p>
+          </div>
           <div className="min-w-0">
-            <h2 className="font-display text-3xl font-black text-accent-foreground sm:text-4xl">
-              Na oficina de robótica
+            <p className="font-display text-sm font-bold uppercase tracking-wider text-secondary">Como é um encontro</p>
+            <h2 className="mt-2 font-display text-3xl font-black text-accent-foreground sm:text-4xl">
+              Ver como se começa, e se divertir no caminho
             </h2>
             <p className="mt-4 text-lg">
-              Na oficina de robótica, mostramos a prática usando <strong>Tinkercad</strong> e <strong>MakeCode</strong>.
+              Em cada uma das quatro oficinas mostramos o primeiro passo na prática: montar e testar um robô na tela,
+              descobrir músicas novas, escolher um livro que dê vontade de ler ou se sair bem em uma situação do dia a
+              dia. Ou de qualquer outro jeito que combine com você.
             </p>
             <ul className="mt-5 space-y-3">
               {[
                 "Você pode só assistir ou acompanhar no seu ritmo.",
                 "Não é preciso preparar nada antes do encontro.",
-                "O MakeCode não exige cadastro.",
+                "Nada para comprar: as ferramentas são gratuitas, e o MakeCode não exige cadastro.",
               ].map((t) => (
                 <li key={t} className="flex gap-3">
                   <Compass className="mt-0.5 h-6 w-6 shrink-0" />
