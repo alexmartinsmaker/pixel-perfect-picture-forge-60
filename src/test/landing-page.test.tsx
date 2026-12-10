@@ -94,4 +94,10 @@ describe("Landing page oficinas", () => {
       expect(link).toHaveAttribute("target", "_blank");
     }
   });
+
+  it("says the sign-up also gives an e-book about how hobbies do us good", () => {
+    render(<Index />);
+
+    expect(screen.getAllByText(/e-book sobre como os hobbies podem nos fazer bem/i).length).toBeGreaterThanOrEqual(2);
+  });
 });

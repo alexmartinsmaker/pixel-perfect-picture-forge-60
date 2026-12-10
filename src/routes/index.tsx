@@ -154,6 +154,10 @@ export function Index() {
             <p className="text-sm text-muted-foreground">
               Sempre às {WORKSHOP_TIME} · Gratuito · Participe de quantas oficinas quiser
             </p>
+            <p className="flex max-w-lg items-start gap-2 rounded-2xl border-2 border-dashed border-primary/45 bg-card px-4 py-3 text-sm font-semibold">
+              <Compass className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+              <span>Ao se inscrever, você também recebe um e-book sobre como os hobbies podem nos fazer bem.</span>
+            </p>
           </div>
         </div>
         <div className="relative mx-auto w-full max-w-md">
@@ -314,8 +318,9 @@ export function Index() {
           <p className="text-sm font-bold uppercase tracking-wider text-secondary">Como participar</p>
           <h2 className="mt-2 font-display text-2xl font-black">Online, pelo Google Meet</h2>
           <p className="mt-3 text-muted-foreground">
-            Após a inscrição, você recebe por e-mail a confirmação e lembretes. O link do Meet e as instruções de acesso
-            são enviados antes de cada encontro. Todos os encontros começam às {WORKSHOP_TIME}.
+            Após a inscrição, você recebe por e-mail a confirmação, os lembretes e um e-book sobre como os hobbies podem
+            nos fazer bem. O link do Meet e as instruções de acesso são enviados antes de cada encontro. Todos os
+            encontros começam às {WORKSHOP_TIME}.
           </p>
         </div>
       </section>
@@ -337,7 +342,11 @@ export function Index() {
           >
             Inscreva-se <span aria-hidden>→</span>
           </a>
-          <p className="mx-auto mt-6 max-w-xl text-sm opacity-90">
+          <p className="mx-auto mt-6 inline-flex max-w-xl items-center gap-2 rounded-full bg-ink-foreground/15 px-4 py-2 font-display text-sm font-bold">
+            <Compass className="h-5 w-5 shrink-0" />
+            Ao se inscrever, você também recebe um e-book sobre como os hobbies podem nos fazer bem
+          </p>
+          <p className="mx-auto mt-4 max-w-xl text-sm opacity-90">
             Os dados informados serão utilizados apenas para a inscrição nas oficinas. Enviaremos e-mails de confirmação
             e lembretes sobre cada encontro.
           </p>
