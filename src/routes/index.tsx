@@ -278,10 +278,10 @@ export function Index() {
           <div className="min-w-0">
             <p className="font-display text-sm font-bold uppercase tracking-wider text-secondary">Como é um encontro</p>
             <h2 className="mt-2 font-display text-3xl font-black text-accent-foreground sm:text-4xl">
-              Ver como se começa, e se divertir no caminho
+              Ver como se começa e se divertir no caminho
             </h2>
             <p className="mt-4 text-lg">
-              Em cada uma das quatro oficinas mostramos o primeiro passo na prática: montar e testar um robô na tela,
+              Em cada uma das quatro oficinas, mostramos o primeiro passo na prática: montar e testar um robô na tela,
               descobrir músicas novas, escolher um livro que dê vontade de ler ou se sair bem em uma situação do dia a
               dia. Ou de qualquer outro jeito que combine com você.
             </p>
